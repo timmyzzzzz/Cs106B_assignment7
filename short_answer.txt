@@ -1,0 +1,146 @@
+//This file, written by Timothy Zhang, consists of answers to Homework 7.
+
+Q1. Use thee above encoding tree to decode the bit sequence `0101100011`.
+A1. MOONS
+
+Q2. Prepare a table for the above encoding tree that lists each character with its assigned bit sequence.
+Use your table to encode the string `"SONS"`.
+A2.
+
+"SONS" == 011100011
+
+O: 1
+S: 011
+M: 010
+N: 00
+
+Q3. Huffman codes obey the _prefix_ property: no character's encoded bit sequence is a prefix of any other.
+What feature of an encoding tree demonstrates that it obeys the prefix property?
+A3. The fact that each character mathces each root of the tree indicates that there would not be any other characters stemming from these roots, so each character's bit sequence would not be prefix for any others.
+
+Q4. Flatten the encoding tree above on the right into its sequence of bits (tree shape) and sequence of characters (tree leaves).
+A4. 
+
+1100100
+NMSO
+
+Q5. Unflatten the sequences `110100100` (tree shape) and `FLERA` (tree leaves) to reconstruct the original encoding tree.
+A5.
+
+            *
+            │
+           ─┴─
+          *   A
+          │
+        ──┴──
+       *     R
+       │
+     ──┴─
+     F   *
+         │
+        ─┴─
+       L   E
+
+Q6. Construct a Huffman coding tree for the input `"BOOKKEEPER"`.
+A6.
+
+
+
+
+                *
+              /   \
+             *       *
+            / \     / \
+           O   K   E   *
+                      / \
+                     R   *
+                        / \
+                       B   P
+
+
+
+Q7. Calculate the entropy of your Huffman tree for `"BOOKKEEPER"`.
+Confirm that if you had chosen to break ties in a different manner when constructing the tree,
+this alternate tree has the same entropy as the optimal result.
+A7. The entropy of my Huffman tree would be 3.3.
+
+Q8. Consider the space of inputs of length 1000 that consists of varied occurrences of 100 distinct characters.
+Of those various inputs, contrast which inputs result in a balanced Huffman tree versus those that produce a
+very lopsided Huffman tree. As an example, what if each of the 100 characters were represented 10 times
+(for a total of 1000 characters)? What would the Huffman tree look like?
+What if, instead, 99 of the characters was represented only once, but the remaining character was represented 901 times (again, for a total of 1000 characters)? What would the Huffman tree look like?
+Which of the two Huffman trees achieves more significant compression?
+What does this tell you about what makes for a "good" versus "bad" Huffman tree?
+A8. Inputs with each character with about the same number of occurrences number would result in a balanced Huffman tree. Inputs with each character with some characters having way less/way more occurences would lead to a very loopsided
+Huffman tree. The first case would be more balanced than the second case. The first Huffman trees acheives more significant compression, and a good Huffman tree would seek balance.
+
+Q9:
+Which AI model did you choose (if you used multiple models, include all of them)
+A9. I used ChatGPT 4-o.
+
+Q10:
+> What initial prompt did you use for the model (or models)? Paste the model’s response without the code it may or may not have produced.
+A10. I have a C++ assignment to decode JPEG images. There is a GCanvas object from the Stanford C++ libraries. How to read JPEG file stream, identify the Start of Image (SOI) marker, and use my previous code for Huffman trees. Write the code down please.
+
+Q11:
+ Were you able to integrate the model’s code responses into your own code and get it to compile successfully?
+A11. No.
+
+Q12:
+If you needed to fix bugs, what was your process? What was easy/hard about that process? Did you simply ask the model to fix its errors, or did you attempt to fix them in the code yourself?
+A12. The process was hard and I tries to fix the bugs yet failed.
+
+Q13:
+What, if anything, was frustrating about the process?
+A13. I do not know what I should check to change pixels and stuff.
+
+Q14:
+Does your program successfully decode jpeg images with the code that the AI / you produced? If so, how long did it take? If not, how long did you spend, and what made you finally give up trying?
+A14. It does not successfully decode jpeg images.
+Q15:
+> Please reflect on which of the prompts that you used generated the most useful responses, and reflect on if there was anything specific that you included that might have helped get good responses.
+A15. The most useful prompt is the first prompt:
+I have a C++ assignment to decode JPEG images. There is a GCanvas object from the Stanford C++ libraries. How to read JPEG file stream, identify the Start of Image (SOI) marker, and use my previous code for Huffman trees. Write that code down please.
+And the various debugging prompts:
+
+Please paste all of your prompts (not the responses) below. You can leave out your own code or the code for the Stanford libraries (just replace with <code here>)
+
+YOUR PROMPTS HERE
+
+
+I have a C++ assignment to decode JPEG images. There is a GCanvas object from the Stanford C++ libraries. How to read JPEG file stream, identify the Start of Image (SOI) marker, and use my previous code for Huffman trees. Write the code down please.
+
+Generate a main loop function  that offers a menu to compress, decompress, or load a JPEG.
+
+Write a C++ main function that checks for runSimpleTests and falls through to a custom console program.
+
+Create a dummy function that calls buildHuffmanTree, encodeText, and flattenTree to ensure signatures match.
+
+Write a C++ function that prints a welcome message for 'CS106B Shrink-It!'.
+
+Create afunction using simpio.h that returns 'C', 'D', 'J', or 'Q' based on user input.
+
+Write a helper function to prompt the user for a filename and a default output name using kCompressedExtension.
+
+Implement a function that handles uppercase conversion and whitespace trimming using strlib.h.
+
+Write a C++ function that reads a file into a string using istreambuf_iterator.
+
+Create a function that takes a filename and string data and writes it to a binary stream.
+
+Write a function that handles file overwrite warnings using getYesOrNo.
+
+Create a file path builder that appends .huf for compression and unhuf. for decompression.
+
+Write a compressFile void function that reads a binary file, calls compress(), and writes EncodedData to disk.
+
+Write a decompressFile function that catches ErrorException, reads EncodedData, and writes the result.
+
+Implement error handling for a file compressor using a try-catch block for ErrorException.
+
+Write a loadImages function that opens a file dialog for JPEGs and displays them in a GWindow.
+
+Create a helper function that adds a GCanvas to a GWindow and sets the focus.
+
+Write code to load a .jpg using loadJpeg and set the window title to the filename.
+
